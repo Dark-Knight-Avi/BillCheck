@@ -112,8 +112,9 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## 12. Settlements and stored data
 
-- Recheck shop and supplier settlements with tested, deterministic arithmetic. Keep gram and rupee balances separate unless staff explicitly record a conversion.
-- Record values exactly as written, including old silver credit. Show conversions and rounding as separate entries. Never correct values automatically. Validate inputs before mutating records.
+- **ASSUMPTION** — Shop and supplier accounts have separate balances for gold grams, silver grams and rupees, pending confirmation from the project owner's father. Never offset any two balances without an explicit conversion. Carry advances in their own balance.
+- Recheck settlements with tested, deterministic arithmetic. Name the metal on every item and credit. Use three decimal places for weights in examples. Record values exactly as written, including old silver credit. Show conversions and rounding as separate entries. Never correct values automatically. Validate inputs before mutating records.
+- Only on a due mismatch may staff enter written subtotals. Show the first differing subtotal among those entered in khata order. Never infer the cause. Carry unresolved written dues forward with a visible warning until staff resolve the mismatch.
 - Use isolated synthetic data for write tests. Protect concurrent changes and keep real bills, personal data, backups, and test transactions out of the repository.
 
 ## 13. Verification gate
@@ -121,14 +122,15 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Run configured lint, typecheck, test, and build checks before finishing. Use the appropriate syntax checks for changed code.
 - For documentation-only edits, verify the instructions against the repository and review the rendered structure.
 - For application changes, exercise the affected workflow. Check successful, boundary, and invalid inputs. Verify rejected writes leave data unchanged.
-- Test matching and mismatched settlements in both units against independent calculations. On a mismatch, verify that staff see the written due, recalculated due, difference and every step. Confirm the written values stay unchanged until staff correct them.
+- Test matches and mismatches in all three balances against independent calculations. Verify that staff see the written due, recalculated due, difference and every step on a mismatch. Confirm the written values stay unchanged until staff correct them.
+- Check that subtotal entry is optional and available only on a mismatch. Test missing, matching and differing subtotals, including out-of-order entry. Verify the first discrepancy in khata order and the written carry-forward. Check that the warning persists through later visits until staff resolve the mismatch.
 - Include automated tests with every feature. Add or update focused regression tests when practical. Use descriptive behavior names and isolated fixtures. Where manual checks are needed, record reproducible steps and expected results.
 - Fix failures introduced by the change and rerun affected checks. Never weaken rules, skip tests, or mock away core logic to force a pass. Report what passed, failed, or could not run.
 
 ## 14. Git, releases, and project records
 
 - Keep commits small and focused on one logical change. Separate documentation into a `docs:` commit. Never commit secrets, `.env` files, or build artifacts.
-- Use `type(scope): imperative summary` with an optional scope, lowercase summary, no final period, and at most 72 characters. Example: `fix(settlement): preserve separate gram and rupee balances`.
+- Use `type(scope): imperative summary` with an optional scope, lowercase summary, no final period, and at most 72 characters. Example: `fix(settlement): keep gold, silver and rupee balances separate`.
 - Use `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `chore`, or `ci`. Omit trailers. Add a body of up to three short lines only when essential.
 - Limit each pull request to one feature. Describe the behavior change, link related issues, and include verification steps and results. Attach screenshots for visible UI changes.
 - Keep `README.md` run and deployment instructions and existing CI workflows current when their behavior changes.

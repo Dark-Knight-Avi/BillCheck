@@ -1,6 +1,6 @@
 # BillCheck
 
-BillCheck is a solo project in Stage 1: Understand. This scope replaces earlier product scopes. The technology stack and data schema remain undecided.
+BillCheck is a solo project in Stage 2: Analyze. This scope replaces earlier product scopes. The technology stack and data schema remain undecided.
 
 ## What BillCheck does
 
@@ -8,17 +8,21 @@ The khata handler decides every value, including old silver credit, conversions 
 
 ### Check visit arithmetic
 
-**Previous due + new items − cash − old silver credit = new due**
+**ASSUMPTION** — Each shop and supplier has three separate balances for gold grams, silver grams and rupees. This needs confirmation from the project owner's father. Never offset any two balances without an explicit conversion, even when both are measured in grams.
 
-Recalculate each shop and supplier settlement separately in grams and rupees. Apply each conversion and rounding adjustment as a separate visible entry, exactly as recorded. Only an explicit conversion can move value between units.
+For each balance, **previous due + new items − cash − old silver credit ± explicit conversions ± recorded rounding = new due**.
 
-Compare the recalculated due with the new due written in the khata. If they differ, show both amounts, the difference and every step in plain words. Staff decide what to correct. Never change a value automatically.
+Name the metal on each item and credit. Apply each amount only to its written balance. Cash reduces rupees. Show both sides of each conversion together and each rounding adjustment separately. Use three decimal places for example weights.
+
+Compare all three recalculated dues with the written dues. For a mismatch, show the written due, recalculated due, difference and every step in plain words. Only then may staff enter written subtotals. Check the supplied subtotals in khata order and show the first that differs from its recalculated value. Never infer why or change a value automatically.
 
 **Known limit** — BillCheck cannot detect a mistake made before a value was written down.
 
 ### Track dues
 
-Show each shop’s and supplier’s current gram and rupee balances, who owes whom and the full history of both balances. Carry an overpayment forward as an advance in its own unit. This design choice needs confirmation in use.
+Show who owes whom, all three current balances and their full history for each shop and supplier. Carry an overpayment forward as an advance in the same balance. This treatment needs confirmation in use.
+
+For an unresolved mismatch, carry the written dues forward and keep a warning visible until staff resolve it. Staff decide what to correct.
 
 ## First release
 

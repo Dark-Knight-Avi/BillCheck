@@ -4,7 +4,9 @@
 
 **Finding from the project owner (question 5)** — Nobody has time to recheck past settlements, so the error rate is unknown. The cost of any errors is also unknown.
 
-The wholesaler needs a quick way to check each day’s settlements against the paper khata and see who owes whom in grams and rupees.
+The wholesaler needs a quick way to check each day’s settlements against the paper khata and see who owes whom.
+
+**ASSUMPTION** — Each shop and supplier tracks gold grams, silver grams and rupees separately. The project owner's father has yet to confirm this.
 
 **Biggest risk — Will he enter bills daily?** If the wholesaler skips entries, the next settlement may start from an outdated balance.
 
@@ -22,27 +24,31 @@ The khata handler determines all values. BillCheck records them as written and c
 
 ## End-of-day entry
 
-Staff enter bills for both shops and suppliers at the end of the day. Start each account with its current dues in grams and rupees. No past bills need to be entered.
+Staff enter bills for both shops and suppliers at the end of the day. Start each account with its current gold, silver and rupee balances. No past bills need to be entered.
 
-**Entry must be fast.** Fill in the previous due automatically from the account’s latest balance. Ask staff only for what is written on the bill.
+**Entry must be fast.** Fill in the three previous dues automatically from the account’s latest balances. Ask staff only for what is written on the bill. Routine entry excludes subtotals.
 
 ## Settlement and balance history
 
-**Previous due + new items − cash − old silver credit = new due**
+For each balance, **previous due + new items − cash − old silver credit ± explicit conversions ± recorded rounding = new due**.
 
-For each shop and supplier visit, recalculate the due separately in grams and rupees. Include each recorded conversion and rounding adjustment as its own visible step. Keep the units separate unless the handler explicitly records a conversion.
+For each shop and supplier visit, name the metal on every item and credit. Apply each amount to its written balance only. Cash reduces rupees. Never offset gold, silver or rupees against one another without an explicit conversion. Show the handler's conversion amounts and rounding adjustments as separate steps. Use three decimal places for weights in [worked examples](analysis.md#six-made-up-visits).
 
-Compare each recalculated due with the new due written in the khata. For a mismatch, show the written due, recalculated due, difference and every step in plain words. Staff decide what to correct. BillCheck never overwrites the written due automatically.
+Compare each recalculated due with the new due written in the khata. For a mismatch, show the written due, recalculated due, difference and every step in plain words.
 
-Show who owes whom, current gram and rupee balances and each account’s history from its opening balances onward.
+Only after a mismatch may staff enter written subtotals. Compare them with the running balances at the same steps in khata order. Show the first differing subtotal with both values. If none are supplied or all supplied subtotals match, the final mismatch still stands. Never claim to know the cause.
+
+Carry the written dues forward while a mismatch is unresolved. Keep a warning visible until staff resolve it, even if a later visit balances. Staff decide what to correct. BillCheck never overwrites written values automatically.
+
+Show who owes whom, all three current balances and each account’s history from its opening balances onward.
 
 ## Success measures
 
 Use made-up visits. No targets have been set.
 
 1. **Wrong steps found** — On visits with known arithmetic mistakes, count the incorrect steps staff correctly identify during review out of all incorrect steps present.
-2. **Time to find a shop’s current due** — Start when staff receive the shop lookup task and stop when they correctly report both current balances.
-3. **Time to enter one visit** — Start when staff begin entering the visit and stop when they finish recording all entries, including the written new due.
+2. **Time to find a shop’s current due** — Start when staff receive the shop lookup task and stop when they correctly report all three current balances.
+3. **Time to enter one visit** — Start when staff begin entering the visit and stop when they finish recording all entries, including all three written new dues. Exclude optional mismatch review.
 
 ## Out of scope
 
@@ -52,8 +58,8 @@ Melting, purity-loss tracking, preorders, unsold stock, OCR, automatic explanati
 
 Questions 1–4 are closed by scope decisions. These decisions do not establish how every paper khata is handled in practice.
 
-1. **Old silver credit** — Accept the handler’s credit and unit as written. Do not calculate or question the credit.
-2. **Visit process** — Use the recorded entries and written new due as the basis for the arithmetic check on both sides.
+1. **Old silver credit** — Accept the handler’s old silver credit in the balance specified. Do not calculate or question the credit.
+2. **Visit process** — Use the recorded entries and written new dues as the basis for the arithmetic check on both sides.
 3. **Conversions and rounding** — Record the handler’s values separately. Never infer a rate or apply automatic rounding.
-4. **Overpayment** — Carry the excess forward as an advance in the same unit. **ASSUMPTION** — This treatment fits staff practice and needs confirmation in use.
+4. **Overpayment** — Carry the excess forward as an advance in the same balance. **ASSUMPTION** — This treatment fits staff practice and needs confirmation in use.
 
