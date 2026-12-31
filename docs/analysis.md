@@ -10,11 +10,11 @@ The [project owner reports](problem.md#current-process-and-known-limits) that sh
 | --- | --- | --- |
 | 1. Start the visit | Find the previous gold, silver and rupee dues for the shop or supplier. | Looking through earlier entries may take time. A missed visit could leave an older balance in use. |
 | 2. Record the exchange | The handler names the metal on each item and credit and records the amounts and cash paid. | An omitted item or silver weight copied into the gold balance changes the figures used for the calculation. |
-| 3. Settle on paper | Apply the entries, including any explicit conversion and rounding, and write all three new dues. | A subtraction error, a missed conversion entry or rounding applied twice could change the total. |
+| 3. Settle on paper | Apply the entries, including any explicit conversions and adjustments, and record the closing dues. | A subtraction error, a missed conversion entry or an adjustment applied twice could change the total. |
 | 4. Check the totals if time permits | A review would compare the written dues with the arithmetic. | The owner reports too little time to recheck past settlements. A discrepancy could go unreviewed. |
 | 5. Carry forward | Use the closing balances for that account as the next visit's starting dues. | Copying an older total or dropping an advance could affect later visits even if their arithmetic is correct. |
 
-**Proposed end-of-day check.** Start each account with its three current balances, without entering past bills. At day's end, staff enter each shop and supplier bill, including the three written new dues. BillCheck uses the account's latest balances as the previous dues and checks each balance. Whether staff can keep up with daily entry remains unverified.
+**Proposed end-of-day check.** Start each account with its three current balances, without entering past bills. At day's end, staff enter each shop and supplier bill, including the closing dues present on paper. A missing due stays blank and “not checked” while its calculated balance carries forward. BillCheck uses the account's latest balances as the previous dues and checks each balance. Whether staff can keep up with daily entry remains unverified.
 
 Only if a due differs may staff enter written subtotals. Compare each supplied subtotal with the running balance at that step. Show the first difference in khata order without guessing why. Carry the written dues forward with a visible warning until staff resolve the mismatch, even if a later visit balances.
 
@@ -32,9 +32,9 @@ No specific cause of an actual wrong due has been confirmed. Error frequency and
 
 ## Six made-up visits
 
-For each balance, **previous due + new items − cash − old silver credit ± explicit conversions ± recorded rounding = new due**.
+For each balance, **previous due + new items − cash − old silver credit ± explicit conversions ± recorded adjustments = new due**.
 
-Each row shows the running balances. The handler writes the metal weight and rupee amount for each item independently. Cash reduces rupees. Apply old silver credit only to the balance specified. Record conversions and rounding as separate steps, using the signs the handler wrote.
+Each row shows the running balances. The handler writes the metal weight and rupee amount for each item independently. Cash reduces rupees. Subtract old silver credit only in silver grams or rupees, never both on one entry. Record each conversion separately. An adjustment has one signed amount in one balance and a required reason of rounding, discount, return or agreed correction.
 
 A positive balance is owed by the shop to the wholesaler, or by the wholesaler to the supplier. A negative balance denotes an advance in that balance. Shop A's visits run in order **1 → 3 → 4 → 5**. Supplier B and Shop C have separate opening balances.
 
@@ -74,6 +74,8 @@ All three match. The wholesaler owes Supplier B **7.215 g of gold, 38.580 g of s
 
 All three match. Shop A owes **3.360 g of gold, 15.510 g of silver and ₹250**. The handler's 6.505 g old silver credit reduces only the silver balance.
 
+**Rupee alternative for visit 3.** Suppose the handler wrote ₹100 of old silver credit instead of the gram credit. After cash, gold stays 3.360 g, silver stays 22.015 g and ₹250 − ₹100 = ₹150. No conversion is inferred. Reject an entry containing both 6.505 g and ₹100, even if one field is changed to an explicit zero. Visits 4 and 5 below use the original silver credit.
+
 ### 4. Overpayment — Shop A
 
 | Step | Gold (g) | Silver (g) | Rupees (₹) |
@@ -85,17 +87,17 @@ All three match. Shop A owes **3.360 g of gold, 15.510 g of silver and ₹250**.
 
 All three match. Shop A still owes **4.615 g of gold and 15.510 g of silver**. Its **₹150 advance** carries forward in rupees.
 
-### 5. Explicit conversion and rounding — Shop A
+### 5. Explicit conversion and adjustment — Shop A
 
 | Step | Gold (g) | Silver (g) | Rupees (₹) |
 | --- | ---: | ---: | ---: |
 | Due and advance from visit 4 | 4.615 | 15.510 | −150 |
 | Add silver chain | 4.615 | 15.510 + 3.245 = 18.755 | −150 + 200 = 50 |
 | Convert silver to rupees as written | 4.615 | 18.755 − 2.500 = 16.255 | 50 + 237.60 = 287.60 |
-| Apply the handler's rounding | 4.615 | 16.255 | 287.60 + 0.40 = 288.00 |
+| Apply adjustment (reason “rounding”) | 4.615 | 16.255 | 287.60 + 0.40 = 288.00 |
 | Written due | 4.615 | 16.255 | 288.00 |
 
-All three match. Shop A owes **4.615 g of gold, 16.255 g of silver and ₹288.00**. The handler explicitly removed 2.500 g of silver, added ₹237.60 and then added ₹0.40. No rate or rounding rule is inferred.
+All three match. Shop A owes **4.615 g of gold, 16.255 g of silver and ₹288.00**. The handler explicitly removed 2.500 g of silver, added ₹237.60 and then recorded a +₹0.40 adjustment for rounding. No rate or rounding rule is inferred.
 
 ### 6. Wrong written due — Shop C
 
@@ -124,6 +126,13 @@ Gold matches. The written due is **0.500 g of silver too high and ₹20 too low*
 
 **Carry-forward while unresolved.** Shop C's next visit starts with the written **2.125 g of gold, 9.750 g of silver and ₹280**. Keep the warning visible until staff resolve the mismatch. Never substitute the recalculated dues automatically.
 
+**Accepting the written dues.** Suppose staff agree to keep the amounts on paper. From the saved visit, they choose “Correct” and add two adjustments, each with reason “agreed correction”. Staff enter the amounts themselves.
+
+1. Add +0.500 g of silver. The preview shows 9.250 + 0.500 = 9.750 g of silver. The ₹20 mismatch remains.
+2. Add −₹20. The preview shows ₹300 − ₹20 = ₹280. Gold stays at 2.125 g. All three balances now match the unchanged written dues.
+
+The preview shows no later visits for Shop C. Confirmation saves a new revision and clears the two warnings. The original working remains in history. Cancelling keeps the original warnings. Use the original visit for the manual baseline.
+
 ## What the arithmetic check can tell staff
 
 - **Can detect** a discrepancy in any of the three final balances. For example, omitting the recorded ₹0.40 from the written total in visit 5 would leave it ₹0.40 low.
@@ -134,7 +143,7 @@ Gold matches. The written due is **0.500 g of silver too high and ₹20 too low*
 
 - **Separate metals.** Does the project owner's father confirm that both khatas carry gold grams, silver grams and rupees separately?
 - **Advance (visits 4–5).** The [scope decision](problem.md#interview-decisions) is to carry the excess in the same balance. Whether staff treat it this way in practice remains an **ASSUMPTION**.
-- **Incomplete conversion or rounding (variation on visit 5).** If the paper gives only one side of a conversion or only a rounded total, the missing adjustment is ambiguous. Staff would need to clarify the amounts and direction. BillCheck cannot supply them.
+- **Incomplete conversion or adjustment (variation on visit 5).** If the paper gives only one side of a conversion or only a rounded total, the missing adjustment is ambiguous. Staff would need to clarify the amounts, direction and reason for any adjustment. BillCheck cannot supply them.
 
 ## Manual baseline
 
@@ -144,7 +153,7 @@ Use the [measurement definitions](problem.md#success-measures). Give staff the m
 | --- | --- | --- | --- |
 | Made-up visit 6 | Wrong steps found | Incorrect steps staff correctly identify out of all known incorrect steps. | |
 | Made-up Shop A visits | Time to find the current due | Seconds from receiving the lookup task until staff correctly report all three balances after visit 5. | |
-| Made-up visit 3 | Time to enter one visit | Seconds from starting entry through recording all three written new dues. Exclude optional mismatch review. | |
+| Made-up visit 3 | Time to enter one visit | Seconds from starting entry through recording all new dues present on paper. Exclude optional mismatch review. | |
 | Real khata | Wrong steps | Number of incorrect arithmetic steps in the manual recheck. | |
 | Real khata | Total recheck time | Total elapsed time for the same recheck, in minutes and seconds. | |
 

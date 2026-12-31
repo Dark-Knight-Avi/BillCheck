@@ -73,7 +73,14 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## 6. Project structure and commands
 
-- The technology stack is undecided until Design. Check the current documentation and configuration for setup, run, test, and deployment commands.
+- Follow the [first release design](docs/design.md) and [data model](docs/data-model.md). One TypeScript repo deploys two Cloudflare Workers, each serving the Vite-built React app and Hono `/api` routes. Give each its own D1 database and settings. The public demo must have no private bindings, credentials or backup access.
+- Protect only the private Worker with Cloudflare Access and email PIN login. Validate the Access JWT signature, issuer, audience, time and owner identity before serving any private request, including assets. Allow only the configured production hostname, either a custom domain or the Access-protected private workers.dev address. Disable preview routes. Fail closed.
+- Keep settlement arithmetic in one server-only plain TypeScript module with no Cloudflare, Hono, React or database imports. React displays API results. Use local state and native controls. Keep screen text in one catalog for future Bengali translation.
+- Keep all database code and D1 migrations in `src/db/`. Save a visit, revision, written dues, entries and subtotals in one atomic D1 batch with a unique account version. Reject stale saves.
+- Use whole milligrams and paise. Reject decimal inputs and unsafe integers at the API boundary. Keep blank written dues null and marked "not checked". Carry the recalculated amount for that balance.
+- Preview corrections and deletions before saving. Identify new later mismatches, retain originals in history and never overwrite later written dues.
+- Run settlement unit tests, API tests with disposable local D1 and focused browser tests for entry and mismatch review. Verify batch rollback and private and demo isolation. Check current documentation and configuration for actual setup, run, test and deployment commands.
+- Follow the [build order](docs/design.md#build-order). Deploy the bare demo in PR 1. Verify Access and measure validation CPU in PR 2. If behind, defer subtotal review first and visit deletion second. Never cut settlement tests, Access or backups.
 - Follow the existing directory structure and use repository-relative paths in instructions.
 
 ## 7. Planning and implementation
@@ -113,7 +120,8 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ## 12. Settlements and stored data
 
 - **ASSUMPTION** — Shop and supplier accounts have separate balances for gold grams, silver grams and rupees, pending confirmation from the project owner's father. Never offset any two balances without an explicit conversion. Carry advances in their own balance.
-- Recheck settlements with tested, deterministic arithmetic. Name the metal on every item and credit. Use three decimal places for weights in examples. Record values exactly as written, including old silver credit. Show conversions and rounding as separate entries. Never correct values automatically. Validate inputs before mutating records.
+- Recheck settlements with tested, deterministic arithmetic. Name the metal on every item and credit. Use three decimal places for weights in examples. Record values exactly as written, including old silver credit. Apply each old silver credit only in silver grams or rupees. Reject both on one entry and any gold amount. Show conversions and adjustments as separate entries. Never correct values automatically. Validate inputs before mutating records.
+- Each adjustment has one signed amount in one balance and one required reason from rounding, discount, return or agreed correction. To accept a mismatch, append an adjustment through the normal correction preview. Preserve the original visit and keep any remaining warnings open.
 - Only on a due mismatch may staff enter written subtotals. Show the first differing subtotal among those entered in khata order. Never infer the cause. Carry unresolved written dues forward with a visible warning until staff resolve the mismatch.
 - Use isolated synthetic data for write tests. Protect concurrent changes and keep real bills, personal data, backups, and test transactions out of the repository.
 
@@ -123,6 +131,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - For documentation-only edits, verify the instructions against the repository and review the rendered structure.
 - For application changes, exercise the affected workflow. Check successful, boundary, and invalid inputs. Verify rejected writes leave data unchanged.
 - Test matches and mismatches in all three balances against independent calculations. Verify that staff see the written due, recalculated due, difference and every step on a mismatch. Confirm the written values stay unchanged until staff correct them.
+- Test each adjustment reason, invalid or missing reasons, both credit options and rejection of mixed credits. Verify preview, partial resolution, cancellation and retained history.
 - Check that subtotal entry is optional and available only on a mismatch. Test missing, matching and differing subtotals, including out-of-order entry. Verify the first discrepancy in khata order and the written carry-forward. Check that the warning persists through later visits until staff resolve the mismatch.
 - Include automated tests with every feature. Add or update focused regression tests when practical. Use descriptive behavior names and isolated fixtures. Where manual checks are needed, record reproducible steps and expected results.
 - Fix failures introduced by the change and rerun affected checks. Never weaken rules, skip tests, or mock away core logic to force a pass. Report what passed, failed, or could not run.
