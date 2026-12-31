@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL, viewport: { width: 360, height: 740 } },
   webServer: {
-    command: "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    command: "wrangler dev --local --config dist/demo/worker/wrangler.json --ip 127.0.0.1 --port 4173",
     url: baseURL,
     timeout: 120_000,
   },
