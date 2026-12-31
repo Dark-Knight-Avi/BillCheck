@@ -23,7 +23,7 @@ Open the local demo URL printed by Vite. Reload `/demo/visit` to check the page 
 
 ## Checks
 
-Run these in order. The build creates separate `dist/private` and `dist/demo` outputs. Playwright serves the demo on port 4173. The private tests run the built Worker with Miniflare, generate local RSA keys and supply the public key endpoint inside the test process. No account, secrets or authentication bypass are needed.
+Run these in order. The build creates separate `dist/private` and `dist/demo` outputs. Playwright runs Wrangler locally on port 4173 with `dist/demo/worker/wrangler.json`, regardless of build order. CI builds private last to check this. The private tests run the built Worker with Miniflare, generate local RSA keys and supply the public key endpoint inside the test process. No account, secrets or authentication bypass are needed.
 
 ```sh
 npm run typecheck
@@ -66,6 +66,6 @@ Verify signed-out requests for the private page, a built asset and `/api/health`
 
 ### CPU measurement and privacy
 
-[Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) can store request headers. Cloudflare's heuristic redaction covers header names containing `jwt` or `auth`, including the standard Access assertion and authenticated email headers. Keep Workers Logs and invocation logs off throughout measurement.
+Keep [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) and invocation logs off. Once owner login works, choose a quiet test interval. Send repeated authenticated requests to `/api/health`, including several immediately after fresh approved deployments to cover key retrieval.
 
-After an approved deployment, sign in and send repeated requests to `/api/health` during a quiet period. Open **Workers & Pages → billcheck-private → [Metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)** and select the test interval. Record the invocation count, **CPU time** P50, P90 and P99, and any **Exceeded CPU limit** outcomes under **Errors by outcome**. Compare with the [10 ms Free CPU limit](https://developers.cloudflare.com/workers/platform/limits/#cpu-time). These percentiles summarize the interval. They cannot identify individual key fetches, cache hits or the maximum CPU time.
+Open **Workers & Pages → billcheck-private → [Metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)** and select the full interval across deployments. Measure all authenticated requests together. Record the request count, median **CPU time** (P50), highest CPU percentile shown (currently P99) and the count of **Exceeded CPU limit** errors under **Errors by outcome**. Compare with the [10 ms Free CPU limit](https://developers.cloudflare.com/workers/platform/limits/#cpu-time). The results do not separate key retrieval from cached verification. A percentile is not an exact maximum.

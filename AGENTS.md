@@ -80,7 +80,8 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Use whole milligrams and paise. Reject decimal inputs and unsafe integers at the API boundary. Keep blank written dues null and marked "not checked". Carry the recalculated amount for that balance.
 - Preview corrections and deletions before saving. Identify new later mismatches, retain originals in history and never overwrite later written dues.
 - Run settlement unit tests, API tests with disposable local D1 and focused browser tests for entry and mismatch review. Verify batch rollback and private and demo isolation. Check current documentation and configuration for actual setup, run, test and deployment commands.
-- Follow the [build order](docs/design.md#build-order). Deploy the bare demo in PR 1. Verify Access and measure validation CPU in PR 2. If behind, defer subtotal review first and visit deletion second. Never cut settlement tests, Access or backups.
+- Follow the [build order](docs/design.md#build-order). Deploy the bare demo in PR 1. Verify Access and measure authenticated request CPU in PR 2. If behind, defer subtotal review first and visit deletion second. Never cut settlement tests, Access or backups.
+- Keep Workers Logs and invocation logs off. Measure all authenticated requests together, including several immediately after fresh deployments to cover key retrieval. Record the request count, median CPU time, highest CPU percentile shown and CPU limit errors. Key retrieval and cached verification are not separated. A percentile is not an exact maximum.
 - Follow the existing directory structure and use repository-relative paths in instructions.
 
 ## 7. Planning and implementation

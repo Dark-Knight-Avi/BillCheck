@@ -10,7 +10,7 @@ BillCheck checks the arithmetic of shop and supplier settlements and tracks dues
 
 | Week | Stages | Planned work |
 | --- | --- | --- |
-| 1 | 1–3 · Understand, Analyze, Design | Finish repository setup and `AGENTS.md`. Validate the problem, establish baselines and document the design. Deploy a bare public demo in PR 1. In PR 2 verify private Access and measure token validation CPU. |
+| 1 | 1–3 · Understand, Analyze, Design | Finish repository setup and `AGENTS.md`. Validate the problem, establish baselines and document the design. Deploy a bare public demo in PR 1. In PR 2 verify private Access and measure CPU time for authenticated requests. |
 | 2 | 4–6 · Build, Test, Deploy | Build and test visit settlement and due tracking for shops and suppliers. Verify private access and the public demo, then release the first version. |
 | 3 | 7 · Monitor | Invite a few real users. Observe daily entry and balance lookup, collect feedback, fix issues they encounter and verify the fixes. |
 | 4 | 8 · Automate | Verify an unattended job run. Assemble the evidence pack, check the live URL and evidence links, and submit a few days early. |
@@ -32,7 +32,9 @@ Work through the stages in order. Effort levels are recommendations for Codex ta
 
 ## First release priorities
 
-[PR 1](design.md#build-order) deploys the bare demo and records the public URL. PR 2 protects the private Worker, tests both hostname modes and records token validation CPU with cold and cached keys against the Free budget. Both precede settlement and database work.
+[PR 1](design.md#build-order) deploys the bare demo and records the public URL. PR 2 protects the private Worker, tests both hostname modes and checks CPU usage against the Free budget. Both precede settlement and database work.
+
+Keep Workers Logs and invocation logs off. Measure all authenticated requests together, including several immediately after fresh deployments to cover key retrieval. Record the request count, median CPU time, highest CPU percentile shown and CPU limit errors. The results combine key retrieval and cached verification. A percentile is not an exact maximum.
 
 If behind, defer subtotal review first, then visit deletion. Keep correction previews, history and mismatch warnings. Never cut settlement tests, Access or backups and restore checks.
 
