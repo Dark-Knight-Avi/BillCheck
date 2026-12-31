@@ -4,6 +4,8 @@ BillCheck helps a small jewellery wholesaler check khata settlements and track d
 
 **Status** Stage 4: Build
 
+[Open the live BillCheck demo](https://billcheck-demo.dark-knight-avi.workers.dev/)
+
 PR 1 includes the public demo page and a health endpoint. It stores no data and requires no login.
 
 ## Local setup
