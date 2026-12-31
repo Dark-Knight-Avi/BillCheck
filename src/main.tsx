@@ -4,7 +4,7 @@ import "./style.css";
 const messages = {
   name: "BillCheck",
   description: "Check khata settlements and track dues for shops and suppliers.",
-  demo: "Demo: made-up data only",
+  status: import.meta.env.MODE === "private" ? "Private access confirmed" : "Demo: made-up data only",
 };
 
 createRoot(document.getElementById("root")!).render(
@@ -17,6 +17,6 @@ createRoot(document.getElementById("root")!).render(
     </svg>
     <h1>{messages.name}</h1>
     <p>{messages.description}</p>
-    <strong>{messages.demo}</strong>
+    <strong>{messages.status}</strong>
   </main>,
 );

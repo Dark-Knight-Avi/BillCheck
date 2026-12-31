@@ -9,11 +9,17 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "build": "vite build",
-    "deploy": "npm run build && wrangler deploy"
+    "build": "npm run build:private && npm run build:demo",
+    "build:demo": "vite build",
+    "build:private": "vite build --mode private",
+    "check:demo": "node scripts/check-build.mjs demo",
+    "check:private": "node scripts/check-build.mjs private",
+    "deploy:demo": "npm run build:demo && npm run check:demo && wrangler deploy --config dist/demo/worker/wrangler.json",
+    "deploy:private": "npm run build:private && npm run check:private && wrangler deploy --config dist/private/worker/wrangler.json"
   },
   "dependencies": {
     "hono": "^5.0.7",
+    "jose": "^6.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

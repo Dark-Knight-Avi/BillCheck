@@ -9,5 +9,6 @@ export default defineConfig({
   webServer: {
     command: "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     url: baseURL,
+    timeout: 120_000,
   },
 });
